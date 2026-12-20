@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.voxel-panel {
+  border: 2.5px solid #0f172a;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    0 4px 0 #0f172a;
+}
+
+.voxel-btn {
+  border: 2.5px solid #0f172a;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 4px 0 #0f172a;
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+}
+
+.voxel-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.voxel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    0 2px 0 #0f172a;
+}
+
+.text-stroke-dark {
+  text-shadow:
+    -1.5px -1.5px 0 #0f172a,
+    1.5px -1.5px 0 #0f172a,
+    -1.5px 1.5px 0 #0f172a,
+    1.5px 1.5px 0 #0f172a,
+    0 2px 0 #0f172a;
+}
+
+@media (orientation: portrait) and (max-width: 767px) {
+  .portrait-rotate-hint {
+    display: flex;
+  }
+}
+
+@media (orientation: landscape), (min-width: 768px) {
+  .portrait-rotate-hint {
+    display: none;
+  }
+}
+
+/* ==================== 7-TIER MINECRAFT MATERIAL CARDS ==================== */
+@keyframes rainbow-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes foil-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  55%, 100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.card-rainbow-frame {
+  background: linear-gradient(
+    125deg,
+    #ff3b3b,
+    #ff9900,
+    #ffe600,
+    #22e56b,
+    #00d4ff,
+    #4c6fff,
+    #d946ef,
+    #ff3b3b
+  );
+  background-size: 320% 320%;
+  animation: rainbow-shift 4.2s ease infinite;
+}
+
+.card-rainbow-foil {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 59, 59, 0.24),
+    rgba(255, 214, 0, 0.2),
+    rgba(34, 229, 107, 0.22),
+    rgba(0, 212, 255, 0.26),
+    rgba(192, 132, 252, 0.26),
+    rgba(255, 59, 59, 0.24)
+  );
+  background-size: 280% 280%;
+  animation: rainbow-shift 3.6s linear infinite;
+}
+
+.card-diamond-shimmer::after,
+.card-nether-glint::after,
+.card-rainbow-glint::after {
+  content: '';
+  position: absolute;
+  inset: -10% auto -10% 0;
+  width: 48%;
+  pointer-events: none;
+  z-index: 2;
+  animation: foil-sweep 3.8s ease-in-out infinite;
+}
+
+.card-diamond-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(224, 242, 254, 0.52),
+    transparent
+  );
+}
+
+.card-nether-glint::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(192, 132, 252, 0.34),
+    rgba(251, 191, 36, 0.16),
+    transparent
+  );
+  animation-duration: 4.5s;
+}
+
+.card-rainbow-glint::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation-duration: 3.1s;
+}
+
+.rainbow-star-text {
+  background: linear-gradient(90deg, #ff4d4d, #facc15, #4ade80, #22d3ee, #c084fc);
+  background-size: 200% 200%;
+  animation: rainbow-shift 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==================== BLIND PACK OPENING & CARD REVEAL ==================== */
+@keyframes pack-shake {
+  0% { transform: scale(1) rotate(0deg); }
+  12% { transform: scale(1.03) rotate(-3.5deg); }
+  24% { transform: scale(1.05) rotate(3.5deg); }
+  36% { transform: scale(1.07) rotate(-5deg); }
+  48% { transform: scale(1.09) rotate(5deg); }
+  62% { transform: scale(1.12) rotate(-6deg); }
+  76% { transform: scale(1.14) rotate(6deg); }
+  88% { transform: scale(1.16) rotate(-2deg); }
+  100% { transform: scale(1.1) rotate(0deg); }
+}
+
+@keyframes pack-rip-top {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  35% { transform: translate(18px, -18px) rotate(12deg); opacity: 1; }
+  100% { transform: translate(160px, -120px) rotate(42deg); opacity: 0; }
+}
+
+@keyframes pack-body-fade {
+  0%, 40% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(90px) scale(0.88); opacity: 0; }
+}
+
+@keyframes pack-flash-burst {
+  0% { transform: scale(0.2); opacity: 0; }
+  38% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes card-reveal-pop {
+  0% { transform: translateY(44px) scale(0.55) rotateY(180deg); opacity: 0; }
+  55% { transform: translateY(-6px) scale(1.05) rotateY(22deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotateY(0deg); opacity: 1; }
+}
+
+.pack-shake-anim {
+  animation: pack-shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+}
+
+.pack-rip-top-anim {
+  animation: pack-rip-top 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pack-body-fade-anim {
+  animation: pack-body-fade 0.56s ease-in forwards;
+}
+
+.pack-flash-burst-anim {
+  animation: pack-flash-burst 0.72s ease-out forwards;
+}
+
+.card-reveal-pop-anim {
+  transform-style: preserve-3d;
+  animation: card-reveal-pop 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes sunburst-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pack-sunburst-spin {
+  animation: sunburst-spin 22s linear infinite;
+}
+
+.pack-foil-sweep::after {
+  content: '';
+  position: absolute;
+  inset: -12% auto -12% 0;
+  width: 44%;
+  pointer-events: none;
+  z-index: 15;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  animation: foil-sweep 3.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-rainbow-frame,
+  .card-rainbow-foil,
+  .card-diamond-shimmer::after,
+  .card-nether-glint::after,
+  .card-rainbow-glint::after,
+  .rainbow-star-text,
+  .pack-shake-anim,
+  .pack-rip-top-anim,
+  .pack-body-fade-anim,
+  .pack-flash-burst-anim,
+  .card-reveal-pop-anim,
+  .pack-sunburst-spin,
+  .pack-foil-sweep::after {
+    animation: none !important;
+  }
+}

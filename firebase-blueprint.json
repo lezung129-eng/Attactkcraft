@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private player progression, currencies (gold, diamonds, netheriteIngots), squad lineup, unit levels, quests, and settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "gold": { "type": "number" },
+        "diamonds": { "type": "number" },
+        "netheriteIngots": { "type": "number" },
+        "unlockedStage": { "type": "number" },
+        "clearedStages": { "type": "array" },
+        "squad": { "type": "array" },
+        "unlockedUnits": { "type": "array" },
+        "unitLevels": { "type": "object" },
+        "baseLevel": { "type": "number" },
+        "mineralLevel": { "type": "number" },
+        "mineralCapLevel": { "type": "number" },
+        "tntCooldownLevel": { "type": "number" },
+        "tntDamageLevel": { "type": "number" },
+        "lightningDamageLevel": { "type": "number" },
+        "lightningCountLevel": { "type": "number" },
+        "skillLevel": { "type": "number" },
+        "stats": { "type": "object" },
+        "claimedQuests": { "type": "array" },
+        "settings": { "type": "object" },
+        "lastFreeSummonDate": { "type": "string", "maxLength": 10, "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$" },
+        "questState": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "gold",
+        "diamonds",
+        "unlockedStage",
+        "clearedStages",
+        "squad",
+        "unlockedUnits",
+        "unitLevels",
+        "baseLevel",
+        "mineralLevel",
+        "skillLevel",
+        "stats",
+        "claimedQuests",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public player summary for arena rankings without any PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "highestStage": { "type": "number" },
+        "totalWins": { "type": "number" },
+        "powerScore": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "highestStage",
+        "totalWins",
+        "powerScore",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-only player save profile containing gold, diamonds, squad, upgrades, quests, and settings."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public arena ranking summary readable by signed-in players and writable only by the owning player."
+    }
+  }
+}

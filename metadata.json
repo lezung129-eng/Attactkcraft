@@ -1,0 +1,8 @@
+{
+  "name": "Remix BlockDorado: Voxel Siege",
+  "description": "Game chiến thuật đẩy đường phong cách El Dorado kết hợp đồ họa nhân vật khối vuông Minecraft 3D, chuyển động mượt mà và hiệu ứng chiêu thức mãn nhãn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

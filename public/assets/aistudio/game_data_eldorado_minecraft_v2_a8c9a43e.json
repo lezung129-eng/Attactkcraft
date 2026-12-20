@@ -1,0 +1,2220 @@
+{
+  "meta": {
+    "gameTitle": "Minecraft 1-Lane Defense (El Dorado Style)",
+    "artStyle": "2D vector / chibi blocky rounded corners with black outline",
+    "formulas": {
+      "deployCost": "base + growthPer10Lv * Math.floor((level - 1) / 10)",
+      "atk": "base + growthPerLv * (level - 1)",
+      "hp": "base + growthPerLv * (level - 1)"
+    }
+  },
+  "maps": [
+    {
+      "map": 1,
+      "name": "Đồng bằng",
+      "hpMult": 1.0,
+      "atkMult": 1.0,
+      "themeNote": "Khởi đầu nhẹ nhàng",
+      "enemies": [
+        {
+          "name": "Zombie",
+          "role": "Basic",
+          "hp": 95,
+          "atk": 14,
+          "speed": 2.2,
+          "range": 1.0,
+          "atkIntervalSec": 1.3,
+          "rewardEnergy": 12,
+          "special": "Không",
+          "tactic": "Đi bộ đông, làm mồi cho người chơi tích tiền."
+        },
+        {
+          "name": "Bộ xương",
+          "role": "Ranged",
+          "hp": 65,
+          "atk": 18,
+          "speed": 2.0,
+          "range": 3.2,
+          "atkIntervalSec": 1.8,
+          "rewardEnergy": 16,
+          "special": "Không",
+          "tactic": "Đứng sau bắn tên, buộc người chơi thả lính nhanh."
+        },
+        {
+          "name": "Nhện",
+          "role": "Rusher",
+          "hp": 55,
+          "atk": 16,
+          "speed": 4.2,
+          "range": 1.0,
+          "atkIntervalSec": 1.0,
+          "rewardEnergy": 15,
+          "special": "Tốc chạy nhanh",
+          "tactic": "Lao nhanh áp sát tuyến sau."
+        },
+        {
+          "name": "Creeper",
+          "role": "Bomber",
+          "hp": 75,
+          "atk": 70,
+          "speed": 3.2,
+          "range": 1.0,
+          "atkIntervalSec": 0.0,
+          "rewardEnergy": 22,
+          "special": "Tự nổ AoE (bán kính 1.2)",
+          "tactic": "Hạ sớm trước khi nổ; Rùa giảm dame cực tốt."
+        }
+      ]
+    },
+    {
+      "map": 2,
+      "name": "Hang",
+      "hpMult": 1.28,
+      "atkMult": 1.22,
+      "themeNote": "Tăng tốc độ & tách slime",
+      "enemies": [
+        {
+          "name": "Silverfish",
+          "role": "Rusher",
+          "hp": 50,
+          "atk": 15,
+          "speed": 4.8,
+          "range": 0.8,
+          "atkIntervalSec": 0.8,
+          "rewardEnergy": 14,
+          "special": "Đi bầy (gọi 2 con cùng lúc)",
+          "tactic": "Lính cắn rỉa đông nhưng máu rất giấy."
+        },
+        {
+          "name": "Slime trung",
+          "role": "Tank",
+          "hp": 210,
+          "atk": 22,
+          "speed": 1.8,
+          "range": 1.0,
+          "atkIntervalSec": 1.5,
+          "rewardEnergy": 24,
+          "special": "Chết tách thành 2 Slime nhỏ (35% HP)",
+          "tactic": "Ép người chơi bắt đầu dùng đòn đánh lan."
+        },
+        {
+          "name": "Nhện hang",
+          "role": "Rusher",
+          "hp": 85,
+          "atk": 24,
+          "speed": 4.4,
+          "range": 1.0,
+          "atkIntervalSec": 1.1,
+          "rewardEnergy": 22,
+          "special": "Gây độc rút 3% HP/s (3s)",
+          "tactic": "Nguy hiểm hơn nhện thường nhờ độc."
+        },
+        {
+          "name": "Enderman",
+          "role": "Special",
+          "hp": 160,
+          "atk": 34,
+          "speed": 2.8,
+          "range": 1.2,
+          "atkIntervalSec": 1.2,
+          "rewardEnergy": 35,
+          "special": "Dịch chuyển 1.5 ô qua tuyến đầu khi bị đánh",
+          "tactic": "Tạo kịch tính vì nhảy thẳng vào hàng xạ thủ."
+        }
+      ]
+    },
+    {
+      "map": 3,
+      "name": "Đầm lầy",
+      "hpMult": 1.6,
+      "atkMult": 1.48,
+      "themeNote": "Bắt đầu có khống chế & bay",
+      "enemies": [
+        {
+          "name": "Zombie con",
+          "role": "Rusher",
+          "hp": 90,
+          "atk": 26,
+          "speed": 4.9,
+          "range": 1.0,
+          "atkIntervalSec": 0.9,
+          "rewardEnergy": 24,
+          "special": "Khó bị bắn trúng (tầm hit nhỏ)",
+          "tactic": "Áp lực liên tục lên tuyến trước."
+        },
+        {
+          "name": "Bogged (Cung)",
+          "role": "Ranged",
+          "hp": 110,
+          "atk": 28,
+          "speed": 2.0,
+          "range": 3.5,
+          "atkIntervalSec": 1.9,
+          "rewardEnergy": 28,
+          "special": "Tên độc: trừ 4% HP/s (3s)",
+          "tactic": "Kéo máu tank rất rát nếu không có Allay giải."
+        },
+        {
+          "name": "Vex",
+          "role": "Special",
+          "hp": 95,
+          "atk": 30,
+          "speed": 4.2,
+          "range": 1.2,
+          "atkIntervalSec": 1.1,
+          "rewardEnergy": 30,
+          "special": "Bay trên không (né đòn cận chiến đất)",
+          "tactic": "Phải dùng Đậu đậu, Gà hoặc Ong để trị."
+        },
+        {
+          "name": "Quái cây",
+          "role": "Tank",
+          "hp": 360,
+          "atk": 38,
+          "speed": 1.6,
+          "range": 1.2,
+          "atkIntervalSec": 1.8,
+          "rewardEnergy": 38,
+          "special": "Hồi 2% HP/s + trói chân nhẹ 0.5s",
+          "tactic": "Tường mềm có thể dọn bằng sát thương lửa/độc."
+        }
+      ]
+    },
+    {
+      "map": 4,
+      "name": "Đảo nấm",
+      "hpMult": 2.0,
+      "atkMult": 1.78,
+      "themeNote": "Giáp sắt & đội hình cướp sơ cấp",
+      "enemies": [
+        {
+          "name": "Phan tom",
+          "role": "Special",
+          "hp": 130,
+          "atk": 36,
+          "speed": 4.5,
+          "range": 1.5,
+          "atkIntervalSec": 1.3,
+          "rewardEnergy": 36,
+          "special": "Bay cao + lao xuống chí mạng x1.5",
+          "tactic": "Ép người chơi canh thời điểm thả lính."
+        },
+        {
+          "name": "Zombie sắt",
+          "role": "Tank",
+          "hp": 460,
+          "atk": 44,
+          "speed": 1.8,
+          "range": 1.0,
+          "atkIntervalSec": 1.5,
+          "rewardEnergy": 42,
+          "special": "Giáp sắt: giảm 20% dame thường",
+          "tactic": "Khởi đầu cho nhóm quái mặc giáp."
+        },
+        {
+          "name": "Vex Sắt",
+          "role": "Special",
+          "hp": 160,
+          "atk": 42,
+          "speed": 4.0,
+          "range": 1.2,
+          "atkIntervalSec": 1.1,
+          "rewardEnergy": 40,
+          "special": "Bay + giáp giảm 15% dame",
+          "tactic": "Nguy hiểm với đội hình chỉ có cận chiến."
+        },
+        {
+          "name": "Pillager",
+          "role": "Ranged",
+          "hp": 170,
+          "atk": 48,
+          "speed": 2.1,
+          "range": 3.8,
+          "atkIntervalSec": 2.0,
+          "rewardEnergy": 45,
+          "special": "Nỏ xuyên nhẹ 2 mục tiêu",
+          "tactic": "Dọn bầy lính rẻ (Đại soái 1★ / Dân làng) rất nhanh."
+        }
+      ]
+    },
+    {
+      "map": 5,
+      "name": "Rừng",
+      "hpMult": 2.5,
+      "atkMult": 2.12,
+      "themeNote": "MỐC GIỮA GAME (Di vật cổ đại)",
+      "enemies": [
+        {
+          "name": "Evoker",
+          "role": "Boss/Special",
+          "hp": 520,
+          "atk": 62,
+          "speed": 1.9,
+          "range": 4.0,
+          "atkIntervalSec": 2.6,
+          "rewardEnergy": 85,
+          "special": "Triệu hồi Vex + răng nanh AoE mặt đất",
+          "tactic": "Mini-boss Map 5, cần sát thương tầm xa dồn nhanh."
+        },
+        {
+          "name": "Zombie con sắt",
+          "role": "Rusher",
+          "hp": 220,
+          "atk": 48,
+          "speed": 4.8,
+          "range": 1.0,
+          "atkIntervalSec": 0.9,
+          "rewardEnergy": 40,
+          "special": "Giáp sắt + chạy rất nhanh",
+          "tactic": "Dễ lọt lưới phá tuyến sau."
+        },
+        {
+          "name": "Vindicator",
+          "role": "Bruiser",
+          "hp": 420,
+          "atk": 68,
+          "speed": 2.8,
+          "range": 1.2,
+          "atkIntervalSec": 1.2,
+          "rewardEnergy": 55,
+          "special": "Chém rìu chí mạng x1.5 + đẩy lùi nhẹ",
+          "tactic": "Đánh đau hơn người, không để nó áp sát hàng bắn."
+        },
+        {
+          "name": "Ravager",
+          "role": "Boss/Tank",
+          "hp": 1150,
+          "atk": 88,
+          "speed": 1.7,
+          "range": 1.5,
+          "atkIntervalSec": 2.1,
+          "rewardEnergy": 140,
+          "special": "Lấy đà húc thẳng đẩy lùi toàn tuyến",
+          "tactic": "Trùm Map 5 — giữ kịch tính, thắng nhận mid_relic."
+        }
+      ],
+      "milestoneReward": "mid_relic"
+    },
+    {
+      "map": 6,
+      "name": "Sa mạc",
+      "hpMult": 3.0,
+      "atkMult": 2.45,
+      "themeNote": "Suy yếu & giáp kim cương đầu tiên",
+      "enemies": [
+        {
+          "name": "Husk",
+          "role": "Basic",
+          "hp": 420,
+          "atk": 56,
+          "speed": 2.2,
+          "range": 1.0,
+          "atkIntervalSec": 1.4,
+          "rewardEnergy": 48,
+          "special": "Đánh trúng giảm 20% tốc đánh (2s)",
+          "tactic": "Làm đội hình chính diện đánh ì ạch hơn."
+        },
+        {
+          "name": "Husk con",
+          "role": "Rusher",
+          "hp": 230,
+          "atk": 52,
+          "speed": 4.9,
+          "range": 1.0,
+          "atkIntervalSec": 0.9,
+          "rewardEnergy": 45,
+          "special": "Đánh trúng hút đói (giảm hồi năng lượng nhẹ)",
+          "tactic": "Quấy rối kinh tế của người chơi."
+        },
+        {
+          "name": "Phù thủy",
+          "role": "Ranged",
+          "hp": 340,
+          "atk": 64,
+          "speed": 2.0,
+          "range": 3.6,
+          "atkIntervalSec": 2.2,
+          "rewardEnergy": 62,
+          "special": "Ném thuốc độc AoE + tự hồi 5% HP khi dưới 40%",
+          "tactic": "Bắt buộc ưu tiên dứt điểm sớm."
+        },
+        {
+          "name": "Zombie Kim cương",
+          "role": "Tank",
+          "hp": 920,
+          "atk": 76,
+          "speed": 1.8,
+          "range": 1.0,
+          "atkIntervalSec": 1.5,
+          "rewardEnergy": 78,
+          "special": "Giáp KC: giảm 35% sát thương vật lý",
+          "tactic": "Mạnh nhờ giáp, khắc chế tốt bằng độc/laser/AoE."
+        }
+      ]
+    },
+    {
+      "map": 7,
+      "name": "Đất màu",
+      "hpMult": 3.6,
+      "atkMult": 2.85,
+      "themeNote": "Đánh lén & tách bầy cực lớn",
+      "enemies": [
+        {
+          "name": "Nhện tàng hình",
+          "role": "Rusher",
+          "hp": 260,
+          "atk": 78,
+          "speed": 4.6,
+          "range": 1.0,
+          "atkIntervalSec": 1.0,
+          "rewardEnergy": 65,
+          "special": "Tàng hình đến khi cách 1.5 ô mới hiện hình",
+          "tactic": "Tạo pha giật mình cực kịch tính cho tuyến sau."
+        },
+        {
+          "name": "Bộ xương Vàng",
+          "role": "Ranged",
+          "hp": 320,
+          "atk": 82,
+          "speed": 2.2,
+          "range": 3.8,
+          "atkIntervalSec": 1.6,
+          "rewardEnergy": 68,
+          "special": "Tốc bắn nhanh + 20% đẩy lùi",
+          "tactic": "Đẩy lùi liên tục Golem nếu đứng đông."
+        },
+        {
+          "name": "Zombie con Kim cương",
+          "role": "Rusher",
+          "hp": 380,
+          "atk": 76,
+          "speed": 5.0,
+          "range": 1.0,
+          "atkIntervalSec": 0.9,
+          "rewardEnergy": 70,
+          "special": "Giáp KC (giảm 30% dame) + siêu nhanh",
+          "tactic": "Kiểm tra khả năng phản ứng thả lính."
+        },
+        {
+          "name": "Slime to",
+          "role": "Tank",
+          "hp": 1350,
+          "atk": 92,
+          "speed": 1.6,
+          "range": 1.3,
+          "atkIntervalSec": 2.0,
+          "rewardEnergy": 110,
+          "special": "Chết tách thành 2 Slime trung -> 4 Slime nhỏ",
+          "tactic": "Mỏ tiền lớn nhưng nếu thiếu AoE sẽ vỡ trận."
+        }
+      ]
+    },
+    {
+      "map": 8,
+      "name": "Tuyết",
+      "hpMult": 4.3,
+      "atkMult": 3.3,
+      "themeNote": "Làm chậm toàn diện & đốt Nether",
+      "enemies": [
+        {
+          "name": "Frostbite",
+          "role": "Bruiser",
+          "hp": 620,
+          "atk": 88,
+          "speed": 2.4,
+          "range": 1.2,
+          "atkIntervalSec": 1.4,
+          "rewardEnergy": 78,
+          "special": "Đánh trúng làm chậm 30% tốc chạy (2.5s)",
+          "tactic": "Phối hợp cực rát với quái bắn xa."
+        },
+        {
+          "name": "Stray (Cung)",
+          "role": "Ranged",
+          "hp": 390,
+          "atk": 92,
+          "speed": 2.1,
+          "range": 4.0,
+          "atkIntervalSec": 1.8,
+          "rewardEnergy": 80,
+          "special": "Tên băng: làm chậm 25% + xuyên nhẹ",
+          "tactic": "Khắc chế tốt các con chạy nhanh như Sói."
+        },
+        {
+          "name": "Bộ xương Kim cương",
+          "role": "Ranged",
+          "hp": 480,
+          "atk": 102,
+          "speed": 2.1,
+          "range": 3.9,
+          "atkIntervalSec": 1.7,
+          "rewardEnergy": 90,
+          "special": "Giáp KC giảm 35% dame + bắn chí mạng",
+          "tactic": "Xạ thủ trâu bò hiếm có."
+        },
+        {
+          "name": "Zombie Nether",
+          "role": "Tank",
+          "hp": 1450,
+          "atk": 115,
+          "speed": 1.9,
+          "range": 1.0,
+          "atkIntervalSec": 1.5,
+          "rewardEnergy": 120,
+          "special": "Đốt cháy DOT 4% HP/s + miễn làm chậm",
+          "tactic": "Đẩy ngược lại tuyến Golem / Gấu bắc cực."
+        }
+      ]
+    },
+    {
+      "map": 9,
+      "name": "Hang băng",
+      "hpMult": 5.1,
+      "atkMult": 3.8,
+      "themeNote": "Áp lực cao trước thềm trùm cuối",
+      "enemies": [
+        {
+          "name": "Enderman Block",
+          "role": "Special",
+          "hp": 780,
+          "atk": 125,
+          "speed": 2.9,
+          "range": 3.5,
+          "atkIntervalSec": 2.0,
+          "rewardEnergy": 115,
+          "special": "Dịch chuyển + ném khối đá AoE vào tuyến sau",
+          "tactic": "Ép người chơi phải có Allay hồi máu / Rùa che."
+        },
+        {
+          "name": "Creeper điện",
+          "role": "Bomber",
+          "hp": 420,
+          "atk": 290,
+          "speed": 3.6,
+          "range": 1.2,
+          "atkIntervalSec": 0.0,
+          "rewardEnergy": 125,
+          "special": "Nổ siêu to + làm choáng 1.5s cả cụm",
+          "tactic": "Cực kỳ kịch tính, Rùa 5★ là khắc tinh số 1."
+        },
+        {
+          "name": "Zombie con Nether",
+          "role": "Rusher",
+          "hp": 520,
+          "atk": 112,
+          "speed": 5.2,
+          "range": 1.0,
+          "atkIntervalSec": 0.8,
+          "rewardEnergy": 105,
+          "special": "Chạy như gió + đốt cháy DOT 4% HP/s",
+          "tactic": "Mối đe dọa thường trực cho tuyến sau."
+        },
+        {
+          "name": "Guardian",
+          "role": "Ranged/Tank",
+          "hp": 1250,
+          "atk": 128,
+          "speed": 1.8,
+          "range": 4.2,
+          "atkIntervalSec": 2.2,
+          "rewardEnergy": 135,
+          "special": "Tia Laser khóa mục tiêu (dame tăng dần 10%/s)",
+          "tactic": "Dọn sạch Tank đứng ì nếu không ngắt chiêu/choáng."
+        }
+      ]
+    },
+    {
+      "map": 10,
+      "name": "Biển",
+      "hpMult": 6.0,
+      "atkMult": 4.4,
+      "themeNote": "MỐC CUỐI GAME (Kho báu cổ đại & Chiêu Cá)",
+      "enemies": [
+        {
+          "name": "Zombie đuối",
+          "role": "Basic",
+          "hp": 720,
+          "atk": 118,
+          "speed": 2.5,
+          "range": 1.0,
+          "atkIntervalSec": 1.3,
+          "rewardEnergy": 95,
+          "special": "Tăng tốc độ 20% khi có sóng nước (môi trường)",
+          "tactic": "Đàn đông mở đường cho boss."
+        },
+        {
+          "name": "Cung đuối",
+          "role": "Ranged",
+          "hp": 520,
+          "atk": 125,
+          "speed": 2.2,
+          "range": 4.0,
+          "atkIntervalSec": 1.8,
+          "rewardEnergy": 105,
+          "special": "Bắn tên thủy triều đẩy lùi nhẹ",
+          "tactic": "Giữ khoảng cách không cho lính cận chiến chạm boss."
+        },
+        {
+          "name": "Drowned (Phi giáo)",
+          "role": "Special",
+          "hp": 920,
+          "atk": 150,
+          "speed": 2.4,
+          "range": 3.8,
+          "atkIntervalSec": 1.9,
+          "rewardEnergy": 130,
+          "special": "Phi đinh ba xuyên 2 mục tiêu + sát thương cao",
+          "tactic": "Cơn ác mộng tầm trung, rất đáng gờm."
+        },
+        {
+          "name": "Guardian to",
+          "role": "Final Boss",
+          "hp": 3600,
+          "atk": 210,
+          "speed": 1.5,
+          "range": 4.6,
+          "atkIntervalSec": 2.4,
+          "rewardEnergy": 320,
+          "special": "Laser siêu cấp + Gọi sóng thần đẩy lùi toàn làn",
+          "tactic": "Boss cuối Map 10 — thắng mở khóa ocean_treasure."
+        }
+      ],
+      "milestoneReward": "ocean_treasure"
+    }
+  ],
+  "enemyArchetypes": {
+    "Basic": {
+      "baseHp": 100,
+      "baseAtk": 15,
+      "speed": 2.5,
+      "range": 1.0,
+      "role": "Lính thịt đi bộ"
+    },
+    "Rusher": {
+      "baseHp": 60,
+      "baseAtk": 18,
+      "speed": 4.5,
+      "range": 1.0,
+      "role": "Chạy nhanh áp sát"
+    },
+    "Ranged": {
+      "baseHp": 70,
+      "baseAtk": 20,
+      "speed": 2.0,
+      "range": 3.5,
+      "role": "Bắn xa"
+    },
+    "Tank": {
+      "baseHp": 280,
+      "baseAtk": 30,
+      "speed": 1.8,
+      "range": 1.0,
+      "role": "Máu trâu kháng đẩy lùi"
+    },
+    "Bomber": {
+      "baseHp": 80,
+      "baseAtk": 80,
+      "speed": 3.5,
+      "range": 1.0,
+      "role": "Cảm tử nổ AoE"
+    },
+    "Special": {
+      "baseHp": 150,
+      "baseAtk": 25,
+      "speed": 2.8,
+      "range": 2.0,
+      "role": "Bay / Tàng hình / Dịch chuyển / Triệu hồi"
+    }
+  },
+  "allies": [
+    {
+      "name": "Đại soái",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Giống Steve",
+          "deployCost": {
+            "base": 20.0,
+            "growth": 15.0
+          },
+          "atk": {
+            "base": 3.0,
+            "growth": 1.0
+          },
+          "hp": {
+            "base": 15.0,
+            "growth": 3.0
+          },
+          "special": "Không",
+          "skillDesc": "Đấm",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 10,
+          "speed": 3,
+          "range": 1,
+          "atkSpeed": 5,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Steve áo giáp da + mũ sắt",
+          "deployCost": {
+            "base": 45.0,
+            "growth": 30.0
+          },
+          "atk": {
+            "base": 12.0,
+            "growth": 4.0
+          },
+          "hp": {
+            "base": 90.0,
+            "growth": 12.0
+          },
+          "special": "Kháng đẩy lùi nhẹ",
+          "skillDesc": "Vung kiếm gỗ",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 15,
+          "speed": 3,
+          "range": 1,
+          "atkSpeed": 5,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Steve giáp sắt + khiên nhỏ",
+          "deployCost": {
+            "base": 130.0,
+            "growth": 40.0
+          },
+          "atk": {
+            "base": 55.0,
+            "growth": 15.0
+          },
+          "hp": {
+            "base": 360.0,
+            "growth": 45.0
+          },
+          "special": "Đánh bật lùi 10%",
+          "skillDesc": "Chém kiếm sắt",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 18,
+          "speed": 3,
+          "range": 1,
+          "atkSpeed": 5.5,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Steve giáp vàng phát sáng",
+          "deployCost": {
+            "base": 330.0,
+            "growth": 55.0
+          },
+          "atk": {
+            "base": 250.0,
+            "growth": 45.0
+          },
+          "hp": {
+            "base": 1100.0,
+            "growth": 130.0
+          },
+          "special": "Đánh bật lùi 20% + Giáp +10%",
+          "skillDesc": "Chém kiếm vàng tia lửa",
+          "attackType": "Đánh lan ngắn",
+          "cooldownSec": 22,
+          "speed": 3.5,
+          "range": 1.5,
+          "atkSpeed": 6,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Steve giáp kim cương aura xanh",
+          "deployCost": {
+            "base": 620.0,
+            "growth": 70.0
+          },
+          "atk": {
+            "base": 520.0,
+            "growth": 95.0
+          },
+          "hp": {
+            "base": 2400.0,
+            "growth": 280.0
+          },
+          "special": "Chém sóng năng lượng xuyên 2 mục tiêu",
+          "skillDesc": "Chém sóng kiếm kim cương",
+          "attackType": "Đánh lan ngắn",
+          "cooldownSec": 26,
+          "speed": 3.5,
+          "range": 2,
+          "atkSpeed": 6,
+          "maxLevel": 60
+        },
+        {
+          "star": 6,
+          "appearance": "Steve Cosplay Anh Hùng đa vũ trụ (6★ bí ẩn)",
+          "deployCost": {
+            "base": 950.0,
+            "growth": 90.0
+          },
+          "atk": {
+            "base": 1100.0,
+            "growth": 180.0
+          },
+          "hp": {
+            "base": 4800.0,
+            "growth": 550.0
+          },
+          "special": "Hào quang tăng 15% ATK cho đồng đội gần",
+          "skillDesc": "Triệu hồi mưa kiếm năng lượng",
+          "attackType": "Đánh lan tầm trung",
+          "cooldownSec": 32,
+          "speed": 4,
+          "range": 2.5,
+          "atkSpeed": 6.5,
+          "maxLevel": 70
+        },
+        {
+          "star": 7,
+          "appearance": "Đại soái Tối Thượng viền cầu vồng (7★)",
+          "deployCost": {
+            "base": 1400.0,
+            "growth": 120.0
+          },
+          "atk": {
+            "base": 2200.0,
+            "growth": 340.0
+          },
+          "hp": {
+            "base": 9000.0,
+            "growth": 1050.0
+          },
+          "special": "Biến hình 5s đầu: Miễn choáng + x1.5 ATK",
+          "skillDesc": "Nhát chém xé không gian 1 làn",
+          "attackType": "Đánh lan xuyên làn",
+          "cooldownSec": 40,
+          "speed": 4.5,
+          "range": 3,
+          "atkSpeed": 7,
+          "maxLevel": 80
+        }
+      ],
+      "maxStar": 7
+    },
+    {
+      "name": "Đậu đậu",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Giống Alex",
+          "deployCost": {
+            "base": 30.0,
+            "growth": 18.0
+          },
+          "atk": {
+            "base": 5.0,
+            "growth": 2.0
+          },
+          "hp": {
+            "base": 10.0,
+            "growth": 2.0
+          },
+          "special": "Không",
+          "skillDesc": "Bắn tên đơn",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 12,
+          "speed": 3,
+          "range": 3,
+          "atkSpeed": 5.5,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Alex cầm cung gỗ",
+          "deployCost": {
+            "base": 65.0,
+            "growth": 32.0
+          },
+          "atk": {
+            "base": 18.0,
+            "growth": 5.0
+          },
+          "hp": {
+            "base": 55.0,
+            "growth": 8.0
+          },
+          "special": "Tăng 10% tỉ lệ chí mạng",
+          "skillDesc": "Bắn tên đôi nhanh",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 16,
+          "speed": 3,
+          "range": 3.5,
+          "atkSpeed": 6,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Alex áo choàng thợ săn",
+          "deployCost": {
+            "base": 160.0,
+            "growth": 45.0
+          },
+          "atk": {
+            "base": 75.0,
+            "growth": 18.0
+          },
+          "hp": {
+            "base": 220.0,
+            "growth": 28.0
+          },
+          "special": "Tên lửa gây bỏng nhẹ",
+          "skillDesc": "Tên rực lửa",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 20,
+          "speed": 3,
+          "range": 4,
+          "atkSpeed": 6,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Alex cung tên lửa (cosplay)",
+          "deployCost": {
+            "base": 380.0,
+            "growth": 60.0
+          },
+          "atk": {
+            "base": 310.0,
+            "growth": 55.0
+          },
+          "hp": {
+            "base": 680.0,
+            "growth": 80.0
+          },
+          "special": "Bắn xuyên 2 mục tiêu",
+          "skillDesc": "Mũi tên ánh sáng xuyên phá",
+          "attackType": "Xuyên 2 mục tiêu",
+          "cooldownSec": 24,
+          "speed": 3,
+          "range": 4,
+          "atkSpeed": 6.5,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Alex xạ thủ ánh sáng aura vàng",
+          "deployCost": {
+            "base": 690.0,
+            "growth": 75.0
+          },
+          "atk": {
+            "base": 650.0,
+            "growth": 115.0
+          },
+          "hp": {
+            "base": 1450.0,
+            "growth": 170.0
+          },
+          "special": "Bắn xuyên 3 mục tiêu + Chí mạng x2",
+          "skillDesc": "Cơn mưa mũi tên vàng",
+          "attackType": "Xuyên 3 mục tiêu",
+          "cooldownSec": 28,
+          "speed": 3.5,
+          "range": 4.5,
+          "atkSpeed": 7,
+          "maxLevel": 60
+        },
+        {
+          "star": 6,
+          "appearance": "Alex Cung Thần tinh tú (6★ bí ẩn)",
+          "deployCost": {
+            "base": 1050.0,
+            "growth": 95.0
+          },
+          "atk": {
+            "base": 1350.0,
+            "growth": 220.0
+          },
+          "hp": {
+            "base": 2900.0,
+            "growth": 340.0
+          },
+          "special": "Mỗi 4 đòn bắn mưa tên AoE",
+          "skillDesc": "Bắn sao băng rơi thẳng hàng",
+          "attackType": "Đánh lan (AoE)",
+          "cooldownSec": 34,
+          "speed": 3.5,
+          "range": 5,
+          "atkSpeed": 7.5,
+          "maxLevel": 70
+        },
+        {
+          "star": 7,
+          "appearance": "Nữ Hoàng Bão Tên cầu vồng (7★)",
+          "deployCost": {
+            "base": 1550.0,
+            "growth": 125.0
+          },
+          "atk": {
+            "base": 2600.0,
+            "growth": 400.0
+          },
+          "hp": {
+            "base": 5500.0,
+            "growth": 650.0
+          },
+          "special": "Khóa mục tiêu Boss +30% sát thương",
+          "skillDesc": "Vòng xoáy tên xé gió toàn tuyến",
+          "attackType": "Đánh lan + Xuyên làn",
+          "cooldownSec": 42,
+          "speed": 4,
+          "range": 5.5,
+          "atkSpeed": 8,
+          "maxLevel": 80
+        }
+      ],
+      "maxStar": 7
+    },
+    {
+      "name": "Dân làng",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Dân làng áo nâu",
+          "deployCost": {
+            "base": 25.0,
+            "growth": 15.0
+          },
+          "atk": {
+            "base": 2.0,
+            "growth": 1.0
+          },
+          "hp": {
+            "base": 20.0,
+            "growth": 4.0
+          },
+          "special": "Tăng 5% tiền khi hạ quái",
+          "skillDesc": "Ném khoai tây",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 10,
+          "speed": 2.5,
+          "range": 2.5,
+          "atkSpeed": 4,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Thương nhân đội mũ",
+          "deployCost": {
+            "base": 50.0,
+            "growth": 25.0
+          },
+          "atk": {
+            "base": 8.0,
+            "growth": 3.0
+          },
+          "hp": {
+            "base": 110.0,
+            "growth": 15.0
+          },
+          "special": "Tăng 10% tiền + giảm 5% hồi chiêu",
+          "skillDesc": "Ném ngọc lục bảo",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 14,
+          "speed": 2.5,
+          "range": 2.5,
+          "atkSpeed": 4.5,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Nhà giả kim áo xanh",
+          "deployCost": {
+            "base": 110.0,
+            "growth": 35.0
+          },
+          "atk": {
+            "base": 30.0,
+            "growth": 8.0
+          },
+          "hp": {
+            "base": 420.0,
+            "growth": 50.0
+          },
+          "special": "Buff +10% tốc đánh vùng gần",
+          "skillDesc": "Rải bình thuốc xanh",
+          "attackType": "Buff AoE + Đơn",
+          "cooldownSec": 18,
+          "speed": 3,
+          "range": 3,
+          "atkSpeed": 5,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Phù thủy tập sự / Đạo diễn",
+          "deployCost": {
+            "base": 240.0,
+            "growth": 45.0
+          },
+          "atk": {
+            "base": 120.0,
+            "growth": 25.0
+          },
+          "hp": {
+            "base": 1200.0,
+            "growth": 140.0
+          },
+          "special": "Buff +15% ATK & +10% tiền",
+          "skillDesc": "Gõ chuông triệu hồi hào quang",
+          "attackType": "Buff AoE + Lan nhẹ",
+          "cooldownSec": 22,
+          "speed": 3,
+          "range": 3.5,
+          "atkSpeed": 5,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Đại Hiền Triết Ngọc Lục Bảo (5★)",
+          "deployCost": {
+            "base": 480.0,
+            "growth": 60.0
+          },
+          "atk": {
+            "base": 280.0,
+            "growth": 50.0
+          },
+          "hp": {
+            "base": 2600.0,
+            "growth": 300.0
+          },
+          "special": "Buff toàn sân: +20% ATK & hồi nhẹ HP",
+          "skillDesc": "Phát sáng Ngọc Lục Bảo toàn đội",
+          "attackType": "Buff toàn tuyến",
+          "cooldownSec": 28,
+          "speed": 3,
+          "range": 4,
+          "atkSpeed": 5.5,
+          "maxLevel": 60
+        }
+      ],
+      "maxStar": 5
+    },
+    {
+      "name": "Chó sói",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Sói con lông xám",
+          "deployCost": {
+            "base": 35.0,
+            "growth": 20.0
+          },
+          "atk": {
+            "base": 6.0,
+            "growth": 2.0
+          },
+          "hp": {
+            "base": 18.0,
+            "growth": 4.0
+          },
+          "special": "Chạy nhanh",
+          "skillDesc": "Cắn nhanh",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 9,
+          "speed": 4.5,
+          "range": 1,
+          "atkSpeed": 6,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Sói đeo khăn cổ đỏ",
+          "deployCost": {
+            "base": 75.0,
+            "growth": 35.0
+          },
+          "atk": {
+            "base": 22.0,
+            "growth": 6.0
+          },
+          "hp": {
+            "base": 100.0,
+            "growth": 14.0
+          },
+          "special": "Cắn chí mạng 15%",
+          "skillDesc": "Lao cắn liên hoàn",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 13,
+          "speed": 4.5,
+          "range": 1,
+          "atkSpeed": 6.5,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Sói đeo kính/băng đô",
+          "deployCost": {
+            "base": 170.0,
+            "growth": 48.0
+          },
+          "atk": {
+            "base": 88.0,
+            "growth": 22.0
+          },
+          "hp": {
+            "base": 380.0,
+            "growth": 48.0
+          },
+          "special": "Đẩy lùi nhẹ mục tiêu đầu",
+          "skillDesc": "Tát gió đẩy lùi",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 17,
+          "speed": 5,
+          "range": 1,
+          "atkSpeed": 6.5,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Sói Mũ Rơm (Cosplay One Piece)",
+          "deployCost": {
+            "base": 400.0,
+            "growth": 65.0
+          },
+          "atk": {
+            "base": 360.0,
+            "growth": 65.0
+          },
+          "hp": {
+            "base": 1150.0,
+            "growth": 135.0
+          },
+          "special": "Tay vươn dài đấm lùi cả cụm",
+          "skillDesc": "Cú đấm vươn dài (Gomu style)",
+          "attackType": "Đánh lan (Cận chiến)",
+          "cooldownSec": 21,
+          "speed": 5,
+          "range": 2,
+          "atkSpeed": 7,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Sói Gear Đỏ bốc hơi trắng",
+          "deployCost": {
+            "base": 720.0,
+            "growth": 80.0
+          },
+          "atk": {
+            "base": 760.0,
+            "growth": 135.0
+          },
+          "hp": {
+            "base": 2500.0,
+            "growth": 290.0
+          },
+          "special": "Tốc chạy tăng + Bốc hơi miễn làm chậm",
+          "skillDesc": "Cú đấm hơi nước rực lửa",
+          "attackType": "Đánh lan (Đẩy lùi)",
+          "cooldownSec": 25,
+          "speed": 5.5,
+          "range": 2.2,
+          "atkSpeed": 7.5,
+          "maxLevel": 60
+        },
+        {
+          "star": 6,
+          "appearance": "Sói Chiến Thần Nanh Bạc (6★)",
+          "deployCost": {
+            "base": 1100.0,
+            "growth": 100.0
+          },
+          "atk": {
+            "base": 1550.0,
+            "growth": 250.0
+          },
+          "hp": {
+            "base": 5000.0,
+            "growth": 580.0
+          },
+          "special": "Cú đấm liên hoàn 3 nhịp",
+          "skillDesc": "Mưa cú đấm nanh bạc",
+          "attackType": "Đánh lan liên hoàn",
+          "cooldownSec": 31,
+          "speed": 6,
+          "range": 2.5,
+          "atkSpeed": 8,
+          "maxLevel": 70
+        },
+        {
+          "star": 7,
+          "appearance": "Vua Sói Đa Vũ Trụ (7★)",
+          "deployCost": {
+            "base": 1600.0,
+            "growth": 135.0
+          },
+          "atk": {
+            "base": 3000.0,
+            "growth": 460.0
+          },
+          "hp": {
+            "base": 9500.0,
+            "growth": 1100.0
+          },
+          "special": "Hóa dạng Thần Sói: Đấm dội toàn màn",
+          "skillDesc": "Đại quyền nứt đất quét làn",
+          "attackType": "Đánh lan toàn tuyến",
+          "cooldownSec": 38,
+          "speed": 6.5,
+          "range": 3,
+          "atkSpeed": 8.5,
+          "maxLevel": 80
+        }
+      ],
+      "maxStar": 7
+    },
+    {
+      "name": "Gà",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Gà trắng chibi",
+          "deployCost": {
+            "base": 40.0,
+            "growth": 22.0
+          },
+          "atk": {
+            "base": 5.0,
+            "growth": 2.0
+          },
+          "hp": {
+            "base": 12.0,
+            "growth": 3.0
+          },
+          "special": "Bay thấp né bẫy đất",
+          "skillDesc": "Mổ / thả trứng",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 11,
+          "speed": 4,
+          "range": 2.5,
+          "atkSpeed": 5.5,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Gà đội mũ phi công",
+          "deployCost": {
+            "base": 85.0,
+            "growth": 38.0
+          },
+          "atk": {
+            "base": 20.0,
+            "growth": 6.0
+          },
+          "hp": {
+            "base": 70.0,
+            "growth": 10.0
+          },
+          "special": "Bắn trứng nổ nhỏ",
+          "skillDesc": "Ném trứng mini",
+          "attackType": "Đánh lan nhỏ",
+          "cooldownSec": 15,
+          "speed": 4,
+          "range": 2.5,
+          "atkSpeed": 6,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Gà giáp sắt mini",
+          "deployCost": {
+            "base": 190.0,
+            "growth": 52.0
+          },
+          "atk": {
+            "base": 82.0,
+            "growth": 20.0
+          },
+          "hp": {
+            "base": 260.0,
+            "growth": 34.0
+          },
+          "special": "Giáp năng lượng giảm 10% dame",
+          "skillDesc": "Bắn tia điện xanh",
+          "attackType": "Xuyên 2 mục tiêu",
+          "cooldownSec": 19,
+          "speed": 4,
+          "range": 3,
+          "atkSpeed": 6,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Gà Sắt (Cosplay Iron Man)",
+          "deployCost": {
+            "base": 420.0,
+            "growth": 68.0
+          },
+          "atk": {
+            "base": 340.0,
+            "growth": 62.0
+          },
+          "hp": {
+            "base": 820.0,
+            "growth": 95.0
+          },
+          "special": "Bắn tia Laser xuyên 2-3 mục tiêu",
+          "skillDesc": "Tia Laser vàng xanh từ ngực",
+          "attackType": "Xuyên 3 mục tiêu",
+          "cooldownSec": 23,
+          "speed": 4.5,
+          "range": 3.5,
+          "atkSpeed": 6.5,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Gà Sắt MK-Vàng Đỏ rực sáng",
+          "deployCost": {
+            "base": 760.0,
+            "growth": 85.0
+          },
+          "atk": {
+            "base": 720.0,
+            "growth": 130.0
+          },
+          "hp": {
+            "base": 1800.0,
+            "growth": 210.0
+          },
+          "special": "Laser tích điện làm choáng 0.5s",
+          "skillDesc": "Chùm tia năng lượng kép",
+          "attackType": "Xuyên 3 + Choáng",
+          "cooldownSec": 27,
+          "speed": 4.5,
+          "range": 4,
+          "atkSpeed": 7,
+          "maxLevel": 60
+        },
+        {
+          "star": 6,
+          "appearance": "Gà Lượng Tử (6★ bí ẩn)",
+          "deployCost": {
+            "base": 1150.0,
+            "growth": 105.0
+          },
+          "atk": {
+            "base": 1500.0,
+            "growth": 245.0
+          },
+          "hp": {
+            "base": 3600.0,
+            "growth": 420.0
+          },
+          "special": "Triệu hồi 2 drone bắn phụ",
+          "skillDesc": "Mưa Laser từ drone",
+          "attackType": "Đánh lan (AoE)",
+          "cooldownSec": 33,
+          "speed": 5,
+          "range": 4.5,
+          "atkSpeed": 7.5,
+          "maxLevel": 70
+        },
+        {
+          "star": 7,
+          "appearance": "Gà Thần Laser Vô Cực (7★)",
+          "deployCost": {
+            "base": 1700.0,
+            "growth": 140.0
+          },
+          "atk": {
+            "base": 2900.0,
+            "growth": 440.0
+          },
+          "hp": {
+            "base": 6800.0,
+            "growth": 780.0
+          },
+          "special": "Siêu Laser quét ngang màn hình",
+          "skillDesc": "Hủy diệt tuyến bằng đại pháo Laser",
+          "attackType": "Xuyên toàn làn",
+          "cooldownSec": 42,
+          "speed": 5.5,
+          "range": 5,
+          "atkSpeed": 8,
+          "maxLevel": 80
+        }
+      ],
+      "maxStar": 7
+    },
+    {
+      "name": "Ong",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Ong vàng sọc đen",
+          "deployCost": {
+            "base": 45.0,
+            "growth": 25.0
+          },
+          "atk": {
+            "base": 7.0,
+            "growth": 3.0
+          },
+          "hp": {
+            "base": 12.0,
+            "growth": 3.0
+          },
+          "special": "Bay trên không (né đánh gần)",
+          "skillDesc": "Chích kim",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 12,
+          "speed": 5,
+          "range": 1.5,
+          "atkSpeed": 6.5,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Ong đội mũ ninja",
+          "deployCost": {
+            "base": 95.0,
+            "growth": 40.0
+          },
+          "atk": {
+            "base": 26.0,
+            "growth": 7.0
+          },
+          "hp": {
+            "base": 65.0,
+            "growth": 9.0
+          },
+          "special": "Gây độc rút máu 3s",
+          "skillDesc": "Chích độc xanh",
+          "attackType": "Tấn công đơn (DOT)",
+          "cooldownSec": 16,
+          "speed": 5,
+          "range": 1.5,
+          "atkSpeed": 7,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Ong Tia Chớp cánh xanh",
+          "deployCost": {
+            "base": 210.0,
+            "growth": 55.0
+          },
+          "atk": {
+            "base": 105.0,
+            "growth": 25.0
+          },
+          "hp": {
+            "base": 240.0,
+            "growth": 30.0
+          },
+          "special": "Tốc đánh cao + độc mạnh hơn",
+          "skillDesc": "Lao xoáy tia chớp",
+          "attackType": "Tấn công đơn (DOT)",
+          "cooldownSec": 20,
+          "speed": 5.5,
+          "range": 1.5,
+          "atkSpeed": 7.5,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Ong Sát Thủ Hoàng Kim",
+          "deployCost": {
+            "base": 450.0,
+            "growth": 72.0
+          },
+          "atk": {
+            "base": 420.0,
+            "growth": 75.0
+          },
+          "hp": {
+            "base": 750.0,
+            "growth": 85.0
+          },
+          "special": "Lao vào chí mạng x2",
+          "skillDesc": "Xuyên tim chí mạng",
+          "attackType": "Tấn công đơn (Burst)",
+          "cooldownSec": 24,
+          "speed": 6,
+          "range": 1.8,
+          "atkSpeed": 8,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Ong Độc Tố aura tím",
+          "deployCost": {
+            "base": 800.0,
+            "growth": 90.0
+          },
+          "atk": {
+            "base": 880.0,
+            "growth": 155.0
+          },
+          "hp": {
+            "base": 1600.0,
+            "growth": 185.0
+          },
+          "special": "Độc lan sang quái bên cạnh",
+          "skillDesc": "Bão kim độc tím",
+          "attackType": "Đánh lan nhỏ (DOT)",
+          "cooldownSec": 28,
+          "speed": 6,
+          "range": 2,
+          "atkSpeed": 8,
+          "maxLevel": 60
+        },
+        {
+          "star": 6,
+          "appearance": "Chúa Ong Bão Sét (6★ bí ẩn)",
+          "deployCost": {
+            "base": 1200.0,
+            "growth": 115.0
+          },
+          "atk": {
+            "base": 1800.0,
+            "growth": 290.0
+          },
+          "hp": {
+            "base": 3200.0,
+            "growth": 370.0
+          },
+          "special": "Mỗi 5s giật sét 3 mục tiêu",
+          "skillDesc": "Sấm sét bầy ong",
+          "attackType": "Đánh lan + Sét",
+          "cooldownSec": 35,
+          "speed": 6.5,
+          "range": 2.5,
+          "atkSpeed": 8.5,
+          "maxLevel": 70
+        }
+      ],
+      "maxStar": 6
+    },
+    {
+      "name": "Golem",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Golem sắt cơ bản",
+          "deployCost": {
+            "base": 80.0,
+            "growth": 40.0
+          },
+          "atk": {
+            "base": 10.0,
+            "growth": 3.0
+          },
+          "hp": {
+            "base": 85.0,
+            "growth": 18.0
+          },
+          "special": "Máu siêu trâu, kháng đẩy lùi",
+          "skillDesc": "Vung tay hất",
+          "attackType": "Đánh lan ngắn",
+          "cooldownSec": 18,
+          "speed": 2,
+          "range": 1,
+          "atkSpeed": 3.5,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Golem bám rêu cổ đại",
+          "deployCost": {
+            "base": 160.0,
+            "growth": 65.0
+          },
+          "atk": {
+            "base": 38.0,
+            "growth": 10.0
+          },
+          "hp": {
+            "base": 420.0,
+            "growth": 60.0
+          },
+          "special": "Hất tung nhẹ",
+          "skillDesc": "Đập đất rung nhẹ",
+          "attackType": "Đánh lan ngắn",
+          "cooldownSec": 24,
+          "speed": 2,
+          "range": 1,
+          "atkSpeed": 3.5,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Golem giáp đồng",
+          "deployCost": {
+            "base": 340.0,
+            "growth": 90.0
+          },
+          "atk": {
+            "base": 140.0,
+            "growth": 32.0
+          },
+          "hp": {
+            "base": 1450.0,
+            "growth": 180.0
+          },
+          "special": "Giảm 15% sát thương nhận vào",
+          "skillDesc": "Cú đấm thép nặng",
+          "attackType": "Đánh lan ngắn",
+          "cooldownSec": 30,
+          "speed": 2,
+          "range": 1.2,
+          "atkSpeed": 4,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Golem Khổng Lồ Đá",
+          "deployCost": {
+            "base": 680.0,
+            "growth": 120.0
+          },
+          "atk": {
+            "base": 520.0,
+            "growth": 95.0
+          },
+          "hp": {
+            "base": 4200.0,
+            "growth": 500.0
+          },
+          "special": "Mỗi 3 đòn dậm đất choáng 0.8s",
+          "skillDesc": "Đấm nổ bụi đá",
+          "attackType": "Đánh lan (Choáng)",
+          "cooldownSec": 36,
+          "speed": 2,
+          "range": 1.5,
+          "atkSpeed": 4,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Khổng Lồ Hơi Nước (Cosplay Titan)",
+          "deployCost": {
+            "base": 1150.0,
+            "growth": 150.0
+          },
+          "atk": {
+            "base": 1050.0,
+            "growth": 190.0
+          },
+          "hp": {
+            "base": 8800.0,
+            "growth": 1050.0
+          },
+          "special": "Dưới 50% máu: Hóa to gấp đôi + bốc hơi",
+          "skillDesc": "Dậm chân hơi nước Titan",
+          "attackType": "Đánh lan (AoE)",
+          "cooldownSec": 44,
+          "speed": 2.2,
+          "range": 1.8,
+          "atkSpeed": 4.5,
+          "maxLevel": 60
+        },
+        {
+          "star": 6,
+          "appearance": "Golem Bọc Thép Hủy Diệt (6★)",
+          "deployCost": {
+            "base": 1750.0,
+            "growth": 190.0
+          },
+          "atk": {
+            "base": 2100.0,
+            "growth": 340.0
+          },
+          "hp": {
+            "base": 16500.0,
+            "growth": 1950.0
+          },
+          "special": "Tạo khiên đá hấp thụ 20% máu",
+          "skillDesc": "Càn quét phá khiên",
+          "attackType": "Đánh lan (AoE)",
+          "cooldownSec": 52,
+          "speed": 2.5,
+          "range": 2,
+          "atkSpeed": 4.5,
+          "maxLevel": 70
+        },
+        {
+          "star": 7,
+          "appearance": "Titan Thiết Giáp Tối Thượng (7★)",
+          "deployCost": {
+            "base": 2400.0,
+            "growth": 250.0
+          },
+          "atk": {
+            "base": 4000.0,
+            "growth": 620.0
+          },
+          "hp": {
+            "base": 30000.0,
+            "growth": 3600.0
+          },
+          "special": "Dậm đất rung màn hình + choáng toàn tuyến",
+          "skillDesc": "Thiên thạch địa chấn",
+          "attackType": "Đánh lan toàn tuyến",
+          "cooldownSec": 62,
+          "speed": 2.5,
+          "range": 2.5,
+          "atkSpeed": 5,
+          "maxLevel": 80
+        }
+      ],
+      "maxStar": 7
+    },
+    {
+      "name": "Allay",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Allay xanh nhỏ",
+          "deployCost": {
+            "base": 55.0,
+            "growth": 28.0
+          },
+          "atk": {
+            "base": 2.0,
+            "growth": 1.0
+          },
+          "hp": {
+            "base": 18.0,
+            "growth": 4.0
+          },
+          "special": "Bay trên không, hồi 5% HP/đòn",
+          "skillDesc": "Phát nốt nhạc xanh",
+          "attackType": "Hồi máu đơn",
+          "cooldownSec": 14,
+          "speed": 3.5,
+          "range": 3,
+          "atkSpeed": 4.5,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Allay cầm nốt nhạc",
+          "deployCost": {
+            "base": 110.0,
+            "growth": 42.0
+          },
+          "atk": {
+            "base": 8.0,
+            "growth": 3.0
+          },
+          "hp": {
+            "base": 90.0,
+            "growth": 12.0
+          },
+          "special": "Hồi máu + giải làm chậm nhẹ",
+          "skillDesc": "Giai điệu hồi phục",
+          "attackType": "Hồi máu đơn",
+          "cooldownSec": 18,
+          "speed": 3.5,
+          "range": 3,
+          "atkSpeed": 5,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Allay Tiên Nữ Ánh Sáng",
+          "deployCost": {
+            "base": 240.0,
+            "growth": 58.0
+          },
+          "atk": {
+            "base": 30.0,
+            "growth": 8.0
+          },
+          "hp": {
+            "base": 320.0,
+            "growth": 38.0
+          },
+          "special": "Hồi máu 2 đồng minh gần nhất",
+          "skillDesc": "Hát vòng sáng vàng",
+          "attackType": "Hồi máu AoE",
+          "cooldownSec": 22,
+          "speed": 4,
+          "range": 3.5,
+          "atkSpeed": 5,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Allay Ngôi Sao Nhạc Pop",
+          "deployCost": {
+            "base": 490.0,
+            "growth": 75.0
+          },
+          "atk": {
+            "base": 110.0,
+            "growth": 22.0
+          },
+          "hp": {
+            "base": 950.0,
+            "growth": 110.0
+          },
+          "special": "Sóng âm buff +15% tốc chạy",
+          "skillDesc": "Sân khấu ánh sáng Pop",
+          "attackType": "Hồi máu + Buff",
+          "cooldownSec": 27,
+          "speed": 4,
+          "range": 4,
+          "atkSpeed": 5.5,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Allay Thần Thoại aura hồng xanh",
+          "deployCost": {
+            "base": 850.0,
+            "growth": 95.0
+          },
+          "atk": {
+            "base": 240.0,
+            "growth": 45.0
+          },
+          "hp": {
+            "base": 1950.0,
+            "growth": 220.0
+          },
+          "special": "Hồi máu diện rộng + tạo khiên mỏng",
+          "skillDesc": "Khúc ca thiên sứ",
+          "attackType": "Hồi máu toàn vùng",
+          "cooldownSec": 33,
+          "speed": 4.5,
+          "range": 4.5,
+          "atkSpeed": 6,
+          "maxLevel": 60
+        },
+        {
+          "star": 6,
+          "appearance": "Thiên Sứ Allay Vô Cực (6★)",
+          "deployCost": {
+            "base": 1300.0,
+            "growth": 120.0
+          },
+          "atk": {
+            "base": 500.0,
+            "growth": 90.0
+          },
+          "hp": {
+            "base": 3800.0,
+            "growth": 430.0
+          },
+          "special": "Hồi sinh 1 đồng minh máu thấp (1 lần/40s)",
+          "skillDesc": "Hòa âm tái sinh",
+          "attackType": "Hồi máu + Khiên",
+          "cooldownSec": 40,
+          "speed": 4.5,
+          "range": 5,
+          "atkSpeed": 6.5,
+          "maxLevel": 70
+        }
+      ],
+      "maxStar": 6
+    },
+    {
+      "name": "Gấu bắc cực",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Gấu trắng con",
+          "deployCost": {
+            "base": 70.0,
+            "growth": 35.0
+          },
+          "atk": {
+            "base": 8.0,
+            "growth": 3.0
+          },
+          "hp": {
+            "base": 65.0,
+            "growth": 14.0
+          },
+          "special": "Vả đẩy lùi nhẹ",
+          "skillDesc": "Vả tay gấu",
+          "attackType": "Đánh lan ngắn",
+          "cooldownSec": 16,
+          "speed": 2.5,
+          "range": 1,
+          "atkSpeed": 4,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Gấu đeo khăn len xanh",
+          "deployCost": {
+            "base": 140.0,
+            "growth": 55.0
+          },
+          "atk": {
+            "base": 30.0,
+            "growth": 8.0
+          },
+          "hp": {
+            "base": 320.0,
+            "growth": 45.0
+          },
+          "special": "Làm chậm mục tiêu 20% (1.5s)",
+          "skillDesc": "Cú tát băng giá",
+          "attackType": "Đánh lan ngắn",
+          "cooldownSec": 22,
+          "speed": 2.5,
+          "range": 1,
+          "atkSpeed": 4,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Gấu chiến binh băng",
+          "deployCost": {
+            "base": 300.0,
+            "growth": 78.0
+          },
+          "atk": {
+            "base": 115.0,
+            "growth": 26.0
+          },
+          "hp": {
+            "base": 1100.0,
+            "growth": 135.0
+          },
+          "special": "Đẩy lùi mạnh + kháng băng",
+          "skillDesc": "Gầm tuyết đẩy lùi",
+          "attackType": "Đánh lan (Đẩy lùi)",
+          "cooldownSec": 27,
+          "speed": 3,
+          "range": 1.2,
+          "atkSpeed": 4.5,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Gấu Võ Sĩ Quyền Băng",
+          "deployCost": {
+            "base": 600.0,
+            "growth": 105.0
+          },
+          "atk": {
+            "base": 440.0,
+            "growth": 80.0
+          },
+          "hp": {
+            "base": 3200.0,
+            "growth": 380.0
+          },
+          "special": "Mỗi 3 đòn đóng băng 1s",
+          "skillDesc": "Đấm băng nứt đất",
+          "attackType": "Đánh lan (Đóng băng)",
+          "cooldownSec": 33,
+          "speed": 3,
+          "range": 1.5,
+          "atkSpeed": 4.5,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Gấu Tuyết Cổ Đại aura xanh",
+          "deployCost": {
+            "base": 1020.0,
+            "growth": 135.0
+          },
+          "atk": {
+            "base": 920.0,
+            "growth": 165.0
+          },
+          "hp": {
+            "base": 6800.0,
+            "growth": 800.0
+          },
+          "special": "Sóng lạnh giảm tốc đánh quái",
+          "skillDesc": "Cú vả bão tuyết",
+          "attackType": "Đánh lan (AoE)",
+          "cooldownSec": 40,
+          "speed": 3.2,
+          "range": 1.8,
+          "atkSpeed": 5,
+          "maxLevel": 60
+        },
+        {
+          "star": 6,
+          "appearance": "Gấu Chúa Băng Hà (6★ bí ẩn)",
+          "deployCost": {
+            "base": 1550.0,
+            "growth": 175.0
+          },
+          "atk": {
+            "base": 1900.0,
+            "growth": 310.0
+          },
+          "hp": {
+            "base": 13000.0,
+            "growth": 1550.0
+          },
+          "special": "Bão tuyết đẩy lùi + đóng băng cụm",
+          "skillDesc": "Nộ khí Bắc Cực",
+          "attackType": "Đánh lan (AoE lớn)",
+          "cooldownSec": 48,
+          "speed": 3.5,
+          "range": 2.2,
+          "atkSpeed": 5.5,
+          "maxLevel": 70
+        }
+      ],
+      "maxStar": 6
+    },
+    {
+      "name": "Rùa",
+      "stars": [
+        {
+          "star": 1,
+          "appearance": "Rùa con xanh lá",
+          "deployCost": {
+            "base": 50.0,
+            "growth": 25.0
+          },
+          "atk": {
+            "base": 4.0,
+            "growth": 1.0
+          },
+          "hp": {
+            "base": 75.0,
+            "growth": 16.0
+          },
+          "special": "Giảm 30% sát thương nổ (Creeper)",
+          "skillDesc": "Húc mai rùa",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 13,
+          "speed": 1.8,
+          "range": 1,
+          "atkSpeed": 3.5,
+          "maxLevel": 20
+        },
+        {
+          "star": 2,
+          "appearance": "Rùa mai sắt đinh",
+          "deployCost": {
+            "base": 100.0,
+            "growth": 40.0
+          },
+          "atk": {
+            "base": 14.0,
+            "growth": 4.0
+          },
+          "hp": {
+            "base": 380.0,
+            "growth": 52.0
+          },
+          "special": "Giảm 45% sát thương nổ + Phản nhẹ",
+          "skillDesc": "Xoay mai phản đòn",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 18,
+          "speed": 1.8,
+          "range": 1,
+          "atkSpeed": 3.5,
+          "maxLevel": 30
+        },
+        {
+          "star": 3,
+          "appearance": "Rùa Thiết Giáp vàng",
+          "deployCost": {
+            "base": 220.0,
+            "growth": 58.0
+          },
+          "atk": {
+            "base": 52.0,
+            "growth": 12.0
+          },
+          "hp": {
+            "base": 1300.0,
+            "growth": 160.0
+          },
+          "special": "Giảm 60% dame nổ + Kháng đẩy lùi",
+          "skillDesc": "Lao khiên thép",
+          "attackType": "Tấn công đơn",
+          "cooldownSec": 24,
+          "speed": 2,
+          "range": 1,
+          "atkSpeed": 4,
+          "maxLevel": 40
+        },
+        {
+          "star": 4,
+          "appearance": "Rùa Pháo Đài cổ đại",
+          "deployCost": {
+            "base": 460.0,
+            "growth": 80.0
+          },
+          "atk": {
+            "base": 200.0,
+            "growth": 38.0
+          },
+          "hp": {
+            "base": 3800.0,
+            "growth": 450.0
+          },
+          "special": "Giảm 70% dame nổ + Khiên cho hàng sau",
+          "skillDesc": "Dựng tường mai bảo vệ",
+          "attackType": "Đánh lan ngắn",
+          "cooldownSec": 30,
+          "speed": 2,
+          "range": 1.2,
+          "atkSpeed": 4,
+          "maxLevel": 50
+        },
+        {
+          "star": 5,
+          "appearance": "Thần Rùa Bất Tử (5★)",
+          "deployCost": {
+            "base": 820.0,
+            "growth": 110.0
+          },
+          "atk": {
+            "base": 450.0,
+            "growth": 85.0
+          },
+          "hp": {
+            "base": 8200.0,
+            "growth": 980.0
+          },
+          "special": "Bất tử 2s khi sắp chết (1 lần/trận)",
+          "skillDesc": "Lá chắn Huyền Vũ",
+          "attackType": "Đánh lan + Khiên",
+          "cooldownSec": 38,
+          "speed": 2.2,
+          "range": 1.5,
+          "atkSpeed": 4.5,
+          "maxLevel": 60
+        }
+      ],
+      "maxStar": 5
+    }
+  ],
+  "economy": {
+    "early": {
+      "energyPerSec": 6,
+      "maxEnergy": 250,
+      "note": "Map 1-3"
+    },
+    "mid": {
+      "energyPerSec": 10,
+      "maxEnergy": 600,
+      "note": "Map 4-7"
+    },
+    "late": {
+      "energyPerSec": 15,
+      "maxEnergy": 1400,
+      "note": "Map 8-10"
+    }
+  }
+}

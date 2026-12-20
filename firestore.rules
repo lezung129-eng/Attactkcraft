@@ -1,0 +1,177 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidStatsMap(s) {
+      return s is map
+        && s.keys().hasAll(['totalKills', 'totalWins', 'totalSummons', 'totalUpgrades'])
+        && s.keys().hasOnly(['totalKills', 'totalWins', 'totalSummons', 'totalUpgrades'])
+        && s.totalKills is number && s.totalKills >= 0 && s.totalKills <= 100000000
+        && s.totalWins is number && s.totalWins >= 0 && s.totalWins <= 10000000
+        && s.totalSummons is number && s.totalSummons >= 0 && s.totalSummons <= 10000000
+        && s.totalUpgrades is number && s.totalUpgrades >= 0 && s.totalUpgrades <= 10000000;
+    }
+
+    function isValidSettingsMap(cfg) {
+      return cfg is map
+        && cfg.keys().hasAll(['soundEnabled', 'shakeEnabled', 'highParticles'])
+        && cfg.keys().hasOnly(['soundEnabled', 'shakeEnabled', 'highParticles'])
+        && cfg.soundEnabled is bool
+        && cfg.shakeEnabled is bool
+        && cfg.highParticles is bool;
+    }
+
+    function isValidQuestPeriodStats(s) {
+      return s is map
+        && s.keys().hasAll(['tntShots', 'lightningShots', 'pvpMatches', 'dailyQuestsDone', 'diamondsSpent', 'goldSpent'])
+        && s.keys().hasOnly(['tntShots', 'lightningShots', 'pvpMatches', 'dailyQuestsDone', 'diamondsSpent', 'goldSpent'])
+        && s.tntShots is number && s.tntShots >= 0 && s.tntShots <= 1000000
+        && s.lightningShots is number && s.lightningShots >= 0 && s.lightningShots <= 1000000
+        && s.pvpMatches is number && s.pvpMatches >= 0 && s.pvpMatches <= 1000000
+        && s.dailyQuestsDone is number && s.dailyQuestsDone >= 0 && s.dailyQuestsDone <= 1000
+        && s.diamondsSpent is number && s.diamondsSpent >= 0 && s.diamondsSpent <= 99999999
+        && s.goldSpent is number && s.goldSpent >= 0 && s.goldSpent <= 999999999;
+    }
+
+    function isValidQuestState(qs) {
+      return qs is map
+        && qs.keys().hasAll(['dailyDate', 'weeklyKey', 'daily', 'weekly', 'claimedDaily', 'claimedWeekly', 'totalMatches', 'claimedMatchStep'])
+        && qs.keys().hasOnly(['dailyDate', 'weeklyKey', 'daily', 'weekly', 'claimedDaily', 'claimedWeekly', 'totalMatches', 'claimedMatchStep', 'claimedAccountLevel'])
+        && qs.dailyDate is string && qs.dailyDate.size() <= 10 && qs.dailyDate.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$')
+        && qs.weeklyKey is string && qs.weeklyKey.size() <= 10 && qs.weeklyKey.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$')
+        && isValidQuestPeriodStats(qs.daily)
+        && isValidQuestPeriodStats(qs.weekly)
+        && qs.claimedDaily is list && qs.claimedDaily.size() <= 20
+        && qs.claimedWeekly is list && qs.claimedWeekly.size() <= 20
+        && qs.totalMatches is number && qs.totalMatches >= 0 && qs.totalMatches <= 10000000
+        && qs.claimedMatchStep is number && qs.claimedMatchStep >= 0 && qs.claimedMatchStep <= 2000000
+        && (!('claimedAccountLevel' in qs) || (qs.claimedAccountLevel is number && qs.claimedAccountLevel >= 1 && qs.claimedAccountLevel <= 200));
+    }
+
+    function isValidPlayerProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'gold', 'diamonds', 'unlockedStage',
+          'clearedStages', 'squad', 'squadCardIds', 'unlockedUnits',
+          'ownedCards', 'storageLevel', 'unitLevels',
+          'baseLevel', 'mineralLevel', 'skillLevel', 'stats',
+          'claimedQuests', 'settings', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'gold', 'diamonds', 'netheriteIngots', 'accountLevel', 'accountExp',
+          'unlockedStage', 'clearedStages', 'squad', 'squadCardIds', 'unlockedUnits',
+          'ownedCards', 'storageLevel', 'unitLevels',
+          'baseLevel', 'mineralLevel', 'mineralCapLevel', 'tntCooldownLevel',
+          'tntDamageLevel', 'lightningDamageLevel', 'lightningCountLevel', 'skillLevel', 'stats',
+          'claimedQuests', 'settings', 'lastFreeSummonDate', 'questState', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 40
+        && data.gold is number && data.gold >= 0 && data.gold <= 99999999
+        && data.diamonds is number && data.diamonds >= 0 && data.diamonds <= 99999999
+        && (!('netheriteIngots' in data) || (data.netheriteIngots is number && data.netheriteIngots >= 0 && data.netheriteIngots <= 99999999))
+        && (!('accountLevel' in data) || (data.accountLevel is number && data.accountLevel >= 1 && data.accountLevel <= 200))
+        && (!('accountExp' in data) || (data.accountExp is number && data.accountExp >= 0 && data.accountExp <= 1000000))
+        && data.unlockedStage is number && data.unlockedStage >= 1 && data.unlockedStage <= 20
+        && data.clearedStages is list && data.clearedStages.size() <= 20
+        && data.squad is list && data.squad.size() >= 0 && data.squad.size() <= 5
+        && data.squadCardIds is list && data.squadCardIds.size() >= 0 && data.squadCardIds.size() <= 5
+        && data.unlockedUnits is list && data.unlockedUnits.size() >= 0 && data.unlockedUnits.size() <= 16
+        && data.ownedCards is list && data.ownedCards.size() >= 0 && data.ownedCards.size() <= 120
+        && data.storageLevel is number && data.storageLevel >= 1 && data.storageLevel <= 71
+        && data.unitLevels is map && data.unitLevels.keys().size() <= 16
+        && data.baseLevel is number && data.baseLevel >= 1 && data.baseLevel <= 100
+        && data.mineralLevel is number && data.mineralLevel >= 1 && data.mineralLevel <= 100
+        && (!('mineralCapLevel' in data) || (data.mineralCapLevel is number && data.mineralCapLevel >= 1 && data.mineralCapLevel <= 100))
+        && (!('tntCooldownLevel' in data) || (data.tntCooldownLevel is number && data.tntCooldownLevel >= 1 && data.tntCooldownLevel <= 100))
+        && (!('tntDamageLevel' in data) || (data.tntDamageLevel is number && data.tntDamageLevel >= 1 && data.tntDamageLevel <= 100))
+        && (!('lightningDamageLevel' in data) || (data.lightningDamageLevel is number && data.lightningDamageLevel >= 1 && data.lightningDamageLevel <= 100))
+        && (!('lightningCountLevel' in data) || (data.lightningCountLevel is number && data.lightningCountLevel >= 1 && data.lightningCountLevel <= 100))
+        && data.skillLevel is number && data.skillLevel >= 1 && data.skillLevel <= 100
+        && isValidStatsMap(data.stats)
+        && data.claimedQuests is list && data.claimedQuests.size() <= 30
+        && isValidSettingsMap(data.settings)
+        && (!('lastFreeSummonDate' in data) || (data.lastFreeSummonDate is string && data.lastFreeSummonDate.size() <= 10 && data.lastFreeSummonDate.matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$')))
+        && (!('questState' in data) || isValidQuestState(data.questState))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'highestStage', 'totalWins', 'powerScore', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'highestStage', 'totalWins', 'powerScore', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 40
+        && data.highestStage is number && data.highestStage >= 1 && data.highestStage <= 20
+        && data.totalWins is number && data.totalWins >= 0 && data.totalWins <= 10000000
+        && data.powerScore is number && data.powerScore >= 0 && data.powerScore <= 100000000
+        && data.updatedAt is timestamp;
+    }
+
+    match /players/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidPlayerProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidPlayerProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'gold', 'diamonds', 'netheriteIngots', 'accountLevel', 'accountExp',
+          'unlockedStage', 'clearedStages', 'squad', 'squadCardIds', 'unlockedUnits',
+          'ownedCards', 'storageLevel', 'unitLevels',
+          'baseLevel', 'mineralLevel', 'mineralCapLevel', 'tntCooldownLevel',
+          'tntDamageLevel', 'lightningDamageLevel', 'lightningCountLevel', 'skillLevel', 'stats',
+          'claimedQuests', 'settings', 'lastFreeSummonDate', 'questState', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId) && isSignedIn();
+      allow list: if isSignedIn() && resource.data.uid is string;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'highestStage', 'totalWins', 'powerScore', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}
